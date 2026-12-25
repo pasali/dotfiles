@@ -43,6 +43,7 @@ brew "detox"
 brew "git"
 brew "git-crypt"
 brew "tig"
+brew "lazygit"
 brew "gh"
 brew "pre-commit"
 
