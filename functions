@@ -1,24 +1,3 @@
-serve() {
-  local port=${1:-8000}
-  local ip=$(ipconfig getifaddr en0)
-  echo "Serving on ${ip}:${port} ..."
-  python3 -m http.server ${port}
-}
-
-# Open PR on GitHub
-pr() {
-  if type gh &> /dev/null; then
-    gh pr view -w
-  else
-    echo "gh is not installed"
-  fi
-}
-
-# Convert mp4 to gif
-convert2gif() {
-  ffmpeg -i ${1} -vf "fps=10,scale=320:-1:flags=lanczos,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse" -loop 0 ${1%%.*}.gif
-}
-
 #################
 # OPENSSL
 #################
@@ -45,19 +24,9 @@ pem2der() {
   openssl x509 -in ${1} -inform PEM  -outform DER | openssl enc -base64 | tr -d '\n'
 }
 
-# get pem
-getpem() {
-  openssl s_client -showcerts -connect ${1}:443 -servername ${1} < /dev/null | openssl x509 -outform PEM > certificate.pem
-}
-
 # pfx to pem convertion
 pfx2pem() {
   openssl pkcs12 -in ${1} -out  certificate.pem -nokeys -clcerts
-}
-
-# extract private key from pfx
-pfx2key() {
-  openssl pkcs12 -in ${1} -out private.key -nocerts -nodes
 }
 
 checkcert() {
@@ -79,42 +48,6 @@ checkcert() {
   echo "${temp}" | grep "notAfter=" | sed -e "s/notAfter=//";
 }
 
-
-#################
-# k8s
-#################
-
-
-kexec () {
-  kubectl exec -it $1 -- ${2:-bash}
-}
-
-# Get the pod names (just the names) of all pods in a namespace.
-kgpns () {
-  local ns=()
-  [[ -n "${1}" ]] && ns=(-n "${1}")
-  echo $(kubectl get pods "${ns[@]}" -o go-template --template '{{range .items}}{{.metadata.name}}{{" "}}{{end}}')
-}
-
-# Delete all pods within a namespace.
-kdap () {
-  local ns=()
-  [[ -n "${1}" ]] && ns=(-n "${1}")
-  read "kdelete?This will attempt to delete all pods within the namespace. Do you want to continue?(y/N) "
-  if [[ "${kdelete}" =~ ^[yY]$ ]]; then
-    kubectl delete pods $(kgpns ${1}) "${ns[@]}"
-  fi
-}
-
-# Drain node
-kdrain () {
-  read "kdrainnode? This will drain the node ${1}, delete local data, and ignore daemonsets. Do you want to continue?(y/N) "
-  if [[ "${kdrainnode}" =~ ^[yY]$ ]]; then
-    kubectl drain ${1} --delete-emptydir-data --force --ignore-daemonsets
-  fi
-}
-
-c() { printf "%s\n" "$@" | bc -l; }
 
 # pcurl — curl wrapper that resolves the PUBLIC IP (bypasses internal/split-horizon DNS)
 # Usage: pcurl [any curl flags] <url>

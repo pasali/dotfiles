@@ -6,29 +6,19 @@ alias .....="cd ../../../.."
 alias -- -="cd -"
 
 # Shortcuts
-alias d="cd ~/Documents/Dropbox"
 alias dl="cd ~/Downloads"
-alias dt="cd ~/Desktop"
 alias p="cd ~/projects"
 
 alias g="git"
 
 alias k="kubectl"
 alias kaf='kubectl apply -f'
-alias kcf='kubectl create -f'
-alias klf='kubectl logs -f'
-alias kga='kubectl get --all-namespaces'
-alias kgp='kubectl get pods'
 
 alias tf="terraform"
 alias tfa="terraform apply"
 alias tfp="terraform plan"
-alias tfo="terraform output"
-alias tfi="terraform import"
 
 alias mci="mvn clean install"
-
-alias duh='du -sh -h * .[^.]* 2> /dev/null | sort -h'
 
 # Detect which `ls` flavor is in use
 if ls --color > /dev/null 2>&1; then # GNU `ls`
@@ -36,16 +26,6 @@ if ls --color > /dev/null 2>&1; then # GNU `ls`
 else # macOS `ls`
 	colorflag="-G"
 fi
-
-# List all files colorized in long format
-alias ll="ls -lF"
-alias lt="ls -lt"
-
-# List all files colorized in long format, excluding . and ..
-alias la="ls -lAF"
-
-# List only directories
-alias lsd="ls -lF | grep --color=never '^d'"
 
 # Always use color output for `ls`
 alias ls="command ls ${colorflag}"
@@ -59,20 +39,7 @@ alias ip="curl http://ifconfig.co/ip"
 alias localip="ipconfig getifaddr en0"
 alias ips="ifconfig -a | grep -o 'inet6\? \(addr:\)\?\s\?\(\(\([0-9]\+\.\)\{3\}[0-9]\+\)\|[a-fA-F0-9:]\+\)' | awk '{ sub(/inet6? (addr:)? ?/, \"\"); print }'"
 
-# Show/hide hidden files in Finder
-alias show="defaults write com.apple.finder AppleShowAllFiles -bool true && killall Finder"
-alias hide="defaults write com.apple.finder AppleShowAllFiles -bool false && killall Finder"
-
-# Lock the screen (when going AFK); locks when "Require password" is set to immediately
-alias afk="pmset displaysleepnow"
-
 # Reload the shell (i.e. invoke as a login shell)
 alias reload="exec ${SHELL} -l"
 
-# Print each PATH entry on a separate line
-alias path='echo -e ${PATH//:/\\n}'
-
 alias flushdns='sudo dscacheutil -flushcache;sudo killall -HUP mDNSResponder;say cache flushed'
-
-# ¯\_(ツ)_/¯
-alias shrug="echo '¯\_(ツ)_/¯' | pbcopy"
