@@ -32,7 +32,7 @@ set -gx LESS_TERMCAP_us \e'[01;32m'
 
 # Machine-local secrets (untracked, chmod 600). Shared with zsh: keep it
 # to plain `export NAME=value` lines, which both shells parse.
-test -r ~/.zsh_private; and source ~/.zsh_private
+test -r ~/.secrets; and source ~/.secrets
 
 status is-interactive; or return
 

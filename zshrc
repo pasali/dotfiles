@@ -6,7 +6,7 @@
 autoload -U colors && colors
 
 # Load the shell dotfiles; environment variables and secrets come from
-# ~/.exports and ~/.zsh_private via zprofile
+# ~/.exports and ~/.secrets via zprofile
 for file in ~/.{aliases,functions}; do
 	[ -r "$file" ] && [ -f "$file" ] && source "$file";
 done;
