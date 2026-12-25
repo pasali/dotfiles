@@ -1,6 +1,6 @@
 DOTFILE_PATH := $(CURDIR)
 
-DOTFILES := aliases exports functions zprofile zshrc gitconfig digrc
+DOTFILES := aliases exports functions zprofile zshrc gitconfig digrc hushlogin
 FILES := $(addprefix $(HOME)/.,$(DOTFILES))
 
 # Global agent instructions: one source, linked to $HOME (parent-dir traversal)
