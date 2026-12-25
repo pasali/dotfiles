@@ -194,14 +194,6 @@ bindkey '^A' beginning-of-line
 bindkey '^E' end-of-line
 
 #####################
-#    MISC SETTINGS
-#####################
-
-if [[ "$TERM_PROGRAM" == "ghostty" ]]; then
-    export TERM=xterm-256color
-fi
-
-#####################
 #    PLUGINS
 #####################
 

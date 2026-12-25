@@ -6,11 +6,9 @@
 # tmux panes are login shells and re-run this file; keep PATH entries unique.
 typeset -U path PATH
 
-# Homebrew's default prefixes: Apple Silicon first, then Intel.
+# Homebrew on Apple Silicon
 if [[ -x /opt/homebrew/bin/brew ]]; then
   eval "$(/opt/homebrew/bin/brew shellenv)"
-elif [[ -x /usr/local/bin/brew ]]; then
-  eval "$(/usr/local/bin/brew shellenv)"
 fi
 
 # After brew so personal PATH entries take precedence.
