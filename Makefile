@@ -8,6 +8,8 @@ FILES := $(addprefix $(HOME)/.,$(DOTFILES))
 AGENT_LINKS := $(HOME)/AGENTS.md $(HOME)/CLAUDE.md
 AGENT_CONFIG_LINKS := $(HOME)/.codex/AGENTS.md
 
+REX_CONFIG_LINK := $(HOME)/.config/rex/init.lua
+
 .DEFAULT_GOAL := help
 
 help: ## Show available targets
@@ -16,9 +18,16 @@ help: ## Show available targets
 install: ## Install packages via Homebrew
 	brew bundle
 
-sync: $(FILES) agents ## Symlink dotfiles and agent rules into $HOME
+sync: $(FILES) agents rex ## Symlink dotfiles and agent rules into $HOME
 
 agents: $(AGENT_LINKS) $(AGENT_CONFIG_LINKS) ## Symlink AGENTS.md for all agent tools
+
+rex: $(REX_CONFIG_LINK) ## Symlink Rex config and reload it
+	rex config reload
+
+$(REX_CONFIG_LINK): rex/init.lua
+	mkdir -p $(dir $@)
+	ln -sfn $(DOTFILE_PATH)/rex/init.lua $@
 
 $(AGENT_LINKS): AGENTS.md
 	ln -sfn $(DOTFILE_PATH)/AGENTS.md $@
@@ -30,4 +39,4 @@ $(AGENT_CONFIG_LINKS): AGENTS.md
 $(HOME)/.%: %
 	ln -sfn $(DOTFILE_PATH)/$< $@
 
-.PHONY: help install sync agents
+.PHONY: help install sync agents rex
