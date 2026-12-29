@@ -83,7 +83,6 @@ brew "tcpreplay"
 brew "telnet"
 brew "ipcalc"
 brew "tailscale"
-cask "cloudflare-warp"
 
 ## utils
 brew "jq"
