@@ -50,7 +50,6 @@ cask "azure-cli"
 cask "gcloud-cli"
 
 ## container & k8s
-brew "docker-compose"
 brew "kind"
 brew "kubernetes-cli"
 brew "helm"
