@@ -14,6 +14,9 @@ end
 # skips entries already present, so nested shells keep PATH unique.
 fish_add_path --global --move --path $HOME/.local/bin $HOME/go/bin
 
+# OrbStack: docker, orb and kubectl CLIs
+test -r ~/.orbstack/shell/init2.fish; and source ~/.orbstack/shell/init2.fish
+
 set -gx EDITOR vim
 set -gx LANG en_US.UTF-8
 
