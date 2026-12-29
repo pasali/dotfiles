@@ -29,6 +29,7 @@ go "honnef.co/go/tools/cmd/staticcheck"
 brew "mysql"
 
 ## shell
+brew "fish"
 brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 brew "shellcheck"
